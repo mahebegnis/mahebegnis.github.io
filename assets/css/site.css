@@ -8,11 +8,11 @@
 
 :root{
   --nuit:#070A17; --encre:#0E1330; --panneau:#0B1029; --voile:rgba(150,165,255,.16); --voile-fort:rgba(150,165,255,.32);
-  --texte:#EEF0FA; --attenue:#9AA3C7; --discret:#7B85AE;
+  --texte:#EEF0FA; --attenue:#9AA3C7; --discret:#8790BA;
   --bleu:#5D7CFF; --pervenche:#9D7BFF; --mauve:#C79CFF;
   --degrade:linear-gradient(100deg,var(--bleu) 0%,var(--pervenche) 55%,var(--mauve) 100%);
   /* une nuance par projet, toutes entre le bleu et le mauve (teintes 226 à 271 degrés) */
-  --p-prevision:#5D7CFF; --p-sav:#6E8BFF; --p-mcp:#9D7BFF; --p-gouvernance:#7F7AFF; --p-variants:#C79CFF; --p-prisma:#B48CFF;
+  --p-prevision:#5D7CFF; --p-juridique:#6E8BFF; --p-mcp:#9D7BFF; --p-contrats:#7F7AFF; --p-variants:#C79CFF; --p-prisma:#B48CFF;
   --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
   --sans:'Instrument Sans',Helvetica,Arial,sans-serif;
   --col:1180px; --pad:clamp(20px,4vw,48px); --barre:61px;
@@ -54,8 +54,8 @@ html.lenis,html.lenis body{height:auto}
 .amb{position:absolute;inset:0;opacity:0;--h:var(--bleu);
   background:radial-gradient(48% 52% at 74% 52%,color-mix(in srgb,var(--h) 20%,transparent),transparent 72%),
              radial-gradient(40% 40% at 18% 86%,color-mix(in srgb,var(--h) 9%,transparent),transparent 70%)}
-.amb[data-projet="prevision"]{--h:var(--p-prevision)} .amb[data-projet="sav"]{--h:var(--p-sav)}
-.amb[data-projet="mcp"]{--h:var(--p-mcp)} .amb[data-projet="gouvernance"]{--h:var(--p-gouvernance)}
+.amb[data-projet="prevision"]{--h:var(--p-prevision)} .amb[data-projet="juridique"]{--h:var(--p-juridique)}
+.amb[data-projet="mcp"]{--h:var(--p-mcp)} .amb[data-projet="contrats"]{--h:var(--p-contrats)}
 .amb[data-projet="variants"]{--h:var(--p-variants)} .amb[data-projet="prisma"]{--h:var(--p-prisma)}
 .decor{overflow:hidden;color:rgb(150,165,255)}
 .decor-el{position:absolute;width:clamp(220px,26vw,420px);opacity:.07}
@@ -141,8 +141,8 @@ section > .col > h2,.projets-tete h2{font-size:clamp(2.6rem,6.4vw,5.2rem);line-h
 .vitrine-nav a[aria-current="true"]{color:var(--nuit);background:var(--texte);border-color:var(--texte)}
 .vitrine-pied{display:none}
 .diapo{display:grid;gap:2rem;padding:clamp(2.4rem,5vw,3.6rem) 0;border-top:1px solid var(--voile);--h:var(--bleu)}
-.diapo[data-projet="prevision"]{--h:var(--p-prevision)} .diapo[data-projet="sav"]{--h:var(--p-sav)}
-.diapo[data-projet="mcp"]{--h:var(--p-mcp)} .diapo[data-projet="gouvernance"]{--h:var(--p-gouvernance)}
+.diapo[data-projet="prevision"]{--h:var(--p-prevision)} .diapo[data-projet="juridique"]{--h:var(--p-juridique)}
+.diapo[data-projet="mcp"]{--h:var(--p-mcp)} .diapo[data-projet="contrats"]{--h:var(--p-contrats)}
 .diapo[data-projet="variants"]{--h:var(--p-variants)} .diapo[data-projet="prisma"]{--h:var(--p-prisma)}
 @media(min-width:900px){.diapo{grid-template-columns:5fr 7fr;gap:4rem;align-items:start}}
 .diapo-cat{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--attenue);margin-bottom:.9rem}
@@ -369,11 +369,13 @@ footer{padding:3rem 0 3rem;color:var(--discret);font-size:.88rem;display:flex;fl
 .v-lab{font-size:14px;fill:var(--attenue)}
 .v-clair{fill:var(--texte);font-weight:500}
 .v-fin{font-size:13px;fill:var(--discret)}
+.v-fin.v-clair{fill:var(--texte)}
 .v-num{font-family:var(--serif);font-size:20px;fill:var(--texte)}
 .v-num.v-att{fill:var(--attenue)}
 .v-num.v-gros{font-size:44px}
 .v-num.v-gros-m{font-size:34px}
 .v-num.v-petit{font-size:19px}
+.v-num.v-sombre{fill:var(--nuit)}
 .v-num.v-grad-t{fill:url(#dg)}
 .v-num[y="252"]{font-size:28px}
 .v-pt{fill:rgba(150,165,255,.24)}
@@ -405,6 +407,10 @@ footer{padding:3rem 0 3rem;color:var(--discret);font-size:.88rem;display:flex;fl
 .v-led{fill:var(--mauve)}
 .v-coche{fill:none;stroke:var(--mauve);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .v-tirets{fill:none;stroke:rgba(199,156,255,.75);stroke-width:1.6;stroke-dasharray:3 3}
+.v-boite-tir{fill:#121838;stroke:rgba(199,156,255,.7);stroke-width:1.3;stroke-dasharray:5 4}
+.v-fam.v-pt{stroke:rgba(150,165,255,.3);stroke-width:1}
+.v-maillon{fill:none;stroke:url(#dg);stroke-width:2}
+.v-coche-n{fill:none;stroke:var(--nuit);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .anim .v-flux{animation:flux 1.6s linear infinite}
 @keyframes flux{to{stroke-dashoffset:-22}}
 /* tracé progressif des courbes quand la diapositive devient active */
