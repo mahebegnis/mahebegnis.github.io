@@ -12,7 +12,7 @@
   --bleu:#5D7CFF; --pervenche:#9D7BFF; --mauve:#C79CFF;
   --degrade:linear-gradient(100deg,var(--bleu) 0%,var(--pervenche) 55%,var(--mauve) 100%);
   /* une nuance par projet, toutes entre le bleu et le mauve (teintes 226 à 271 degrés) */
-  --p-prevision:#5D7CFF; --p-juridique:#6E8BFF; --p-mcp:#9D7BFF; --p-contrats:#7F7AFF; --p-variants:#C79CFF; --p-prisma:#B48CFF;
+  --p-prevision:#5D7CFF; --p-juridique:#6E8BFF; --p-mcp:#9D7BFF; --p-contrats:#7F7AFF; --p-variants:#C79CFF; --p-prisma:#B48CFF; --p-classification:#AC85FF; --p-assistant:#8F94FF;
   --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
   --sans:'Instrument Sans',Helvetica,Arial,sans-serif;
   --col:1180px; --pad:clamp(20px,4vw,48px); --barre:61px;
@@ -57,11 +57,12 @@ html.lenis,html.lenis body{height:auto}
 .amb[data-projet="prevision"]{--h:var(--p-prevision)} .amb[data-projet="juridique"]{--h:var(--p-juridique)}
 .amb[data-projet="mcp"]{--h:var(--p-mcp)} .amb[data-projet="contrats"]{--h:var(--p-contrats)}
 .amb[data-projet="variants"]{--h:var(--p-variants)} .amb[data-projet="prisma"]{--h:var(--p-prisma)}
+.amb[data-projet="classification"]{--h:var(--p-classification)} .amb[data-projet="assistant"]{--h:var(--p-assistant)}
 .decor{overflow:hidden;color:rgb(150,165,255)}
 .decor-el{position:absolute;width:clamp(220px,26vw,420px);opacity:.07}
 .decor-el .forme{width:100%;height:auto;display:block}
-.d1{left:-4%;top:14%}.d2{right:-3%;top:6%}.d3{left:58%;top:52%}.d4{left:6%;top:70%}.d5{right:4%;top:78%}.d6{left:34%;top:-4%}
-@media(max-width:899px){.decor-el{width:62vw;opacity:.05}.d3,.d6{display:none}}
+.d1{left:-4%;top:14%}.d2{right:-3%;top:6%}.d3{left:58%;top:52%}.d4{left:6%;top:70%}.d5{right:4%;top:78%}.d6{left:34%;top:-4%}.d7{right:-6%;top:38%}.d8{right:-3%;top:2%}
+@media(max-width:899px){.decor-el{width:62vw;opacity:.05}.d3,.d6,.d7{display:none}}
 
 /* ---------------------------------------------------------------- barre */
 .barre{position:sticky;top:0;z-index:20;background:rgba(7,10,23,.78);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--voile);transition:transform .45s var(--ease)}
@@ -144,6 +145,7 @@ section > .col > h2,.projets-tete h2{font-size:clamp(2.6rem,6.4vw,5.2rem);line-h
 .diapo[data-projet="prevision"]{--h:var(--p-prevision)} .diapo[data-projet="juridique"]{--h:var(--p-juridique)}
 .diapo[data-projet="mcp"]{--h:var(--p-mcp)} .diapo[data-projet="contrats"]{--h:var(--p-contrats)}
 .diapo[data-projet="variants"]{--h:var(--p-variants)} .diapo[data-projet="prisma"]{--h:var(--p-prisma)}
+.diapo[data-projet="classification"]{--h:var(--p-classification)} .diapo[data-projet="assistant"]{--h:var(--p-assistant)}
 @media(min-width:900px){.diapo{grid-template-columns:5fr 7fr;gap:4rem;align-items:start}}
 .diapo-cat{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--attenue);margin-bottom:.9rem}
 .diapo-cat::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--h)}
@@ -368,7 +370,7 @@ footer{padding:3rem 0 3rem;color:var(--discret);font-size:.88rem;display:flex;fl
 .vis text{font-family:var(--sans)}
 .v-lab{font-size:14px;fill:var(--attenue)}
 .v-clair{fill:var(--texte);font-weight:500}
-.v-fin{font-size:13px;fill:var(--discret)}
+.v-fin{font-size:14px;fill:var(--discret)}
 .v-fin.v-clair{fill:var(--texte)}
 .v-num{font-family:var(--serif);font-size:20px;fill:var(--texte)}
 .v-num.v-att{fill:var(--attenue)}
